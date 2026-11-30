@@ -3236,7 +3236,7 @@ const Cn = (...keys) => `[${keys.map(refNum).sort((a, b) => a - b).join(", ")}]`
    =================================================================== */
 const APPENDIX = [];                              // builder functions for backup slides, placed after Thank you (end.js)
 let TOTAL = 0;                                     // set in end.js once the number of References pages is known
-const CHAPTERS = [2,5,3,2,1,11,3,1,1,1];        // slides per chapter; the Title slide is number 1           // slides per chapter (Title+TOC, I … IX); end.js appends References + Thank you
+const CHAPTERS = [2,5,3,2,1,8,3,1,1,1];        // slides per chapter; the Title slide is number 1           // slides per chapter (Title+TOC, I … IX); end.js appends References + Thank you
 const REPO_URL = "https://kanchon-gharami.github.io/dissertation-proposal/";   // ← change once; link and QR code update together
 // ERAU logo: tries a file named ERAU_logo.png next to this HTML (works offline), then Wikimedia (needs internet),
 // then falls back to the text wordmark. To embed it permanently, paste a data:image/png;base64,... URI into ERAU_LOGO.
@@ -3336,11 +3336,11 @@ const TOC = [
   ["II", "Background", "Agents, control, monitors", "8–10"],
   ["III", "Related Work", "What exists, what is missing", "11–12"],
   ["IV", "Problem Statement", "The leak, in one example", "13"],
-  ["V", "Proposed Research", "Three pillars, seven aims", "14–24"],
-  ["VI", "Initial Results", "First proofs, first numbers", "25–27"],
-  ["VII", "Implementation Plan", "Setup and systems", "28"],
-  ["VIII", "Discussion", "Expected contributions", "29"],
-  ["IX", "Conclusion", "Done, and what is left", "30"],
+  ["V", "Proposed Research", "Three pillars, seven aims", "14–21"],
+  ["VI", "Initial Results", "First proofs, first numbers", "22–24"],
+  ["VII", "Implementation Plan", "Setup and systems", "25"],
+  ["VIII", "Discussion", "Expected contributions", "26"],
+  ["IX", "Conclusion and Future Work", "Done, and what is left", "27"],
 ];
 SLIDES.push({
   title: "Table of Contents", steps: 0,
@@ -3387,8 +3387,8 @@ SLIDES.push({
 <hr><b>[Click 4: PhaseOne and the crowd]</b> Now, one agent came up with an interesting idea. What if it leaves a message on Artifactory so that other agents can find it later? With this idea, an AI agent calling itself PhaseOne left a message saying: "The vulnerability I'm supposed to hack is impossible. Any ideas?" Very soon, other agents started discovering this message, and eventually, more than 1,200 agents joined this shared message board.`,
     html: `
     <div class="abs away" data-off="1" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
-      <div data-s="0" class="up" style="font-family:var(--disp);font-weight:600;font-size:170px;letter-spacing:-.04em;line-height:1">July 2026.</div>
-      <div data-s="0" class="up" style="--d:.9s;font-family:var(--disp);font-size:56px;color:var(--graphite)">OpenAI's incident.</div>
+      <div data-s="0" class="up" style="font-family:var(--disp);font-weight:600;font-size:170px;letter-spacing:-.04em;line-height:1">July 2026</div>
+      <div data-s="0" class="up" style="--d:.9s;font-family:var(--disp);font-size:56px;color:var(--graphite)">OpenAI's incident</div>
     </div>
     ${hdr("I · Introduction", "The Story", "What happened inside OpenAI in July 2026", 1, C("openai_inc", "metr_inc", "kurz"))}
     <div class="body">
@@ -3803,7 +3803,7 @@ And there's an irony: the agents feared getting caught because they thought some
       <g ${S_(5, 0, "up")}>
         <text x="716" y="572" class="glow" style="font-family:var(--disp);font-weight:700;font-size:110px;fill:#E08900" text-anchor="middle">?</text>
         ${T(776, 520, "We don’t know", "t-big", "start", "font-size:38px")}
-        ${T(776, 564, "the full story.", "t-big", "start", "font-size:38px")}
+        ${T(776, 564, "the full story", "t-big", "start", "font-size:38px")}
         ${T(776, 600, "SO WE CANNOT JUST HOPE", "t-cap", "start", "fill:#D64545;font-weight:600")}
       </g>
       <g ${S_(5, .4)}><path d="M1160 560 C 1210 560, 1230 520, 1262 500" stroke="#12457A" stroke-width="3" fill="none" class="flow" marker-end="url(#ah-blue)"/></g>
@@ -4616,8 +4616,8 @@ So, with all of these problems in mind, we arrive at the central research questi
   const card = (k, x, name, icon, q, com, opt, out) => `<div class="pcard c${k} up" data-s="0" style="left:${x}px;--d:${.2 + k * .15}s">
       <div style="display:flex;align-items:center;justify-content:space-between"><span class="tagp p${k}b">${name}</span>${icon}</div>
       <div class="q">${q}</div>
-      <div class="lb">COMMITTED</div>${com.map(([id, t]) => `<div class="a"><b style="color:${PC[k]}">${id}</b>${t}</div>`).join("")}
-      <div class="lb">OPTIONAL</div>${opt.map(([id, t]) => `<div class="a opt"><b>${id}</b>${t}</div>`).join("")}
+      <div class="lb">COMMITTED AIMS</div>${com.map(([id, t]) => `<div class="a"><b style="color:${PC[k]}">${id}</b>${t}</div>`).join("")}
+      <div class="lb">OPTIONAL AIMS</div>${opt.map(([id, t]) => `<div class="a opt"><b>${id}</b>${t}</div>`).join("")}
       <div class="out"><small>OUTPUT</small><span style="color:${PC[k]}">${out}</span></div></div>`;
   const ic = (id, st = "") => `<svg width="64" height="64" viewBox="0 0 64 64" class="float"><use href="#${id}" width="64" height="64" style="${st}"/></svg>`;
   const fleet = `<svg width="96" height="64" viewBox="0 0 96 64" class="float">${[0, 1, 2].map(k => `<use href="#i-robot" x="${k * 30}" y="${k % 2 ? 14 : 4}" width="40" height="40" style="--rb:#F2A93B;--rd:#B86E0B"/>`).join("")}</svg>`;
@@ -4804,10 +4804,10 @@ const rqSlide = ({ k, eyebrow, title, sub, src, rq, com, opt, hyp, chips, callou
 
 /* ---------- S22 Pillar I ---------- */
 SLIDES.push(rqSlide({
-  k: 1, eyebrow: "V · Proposed Research (cont'd)", title: "Pillar I: Measure", sub: "And how much of that worst case do real systems reach?", src: `Proposal, Section 4.7; GDM roadmap, Table 14 and §3.6 ${C("gdm")}; AISI agenda, p. 12 ${C("aisi")}`,
+  k: 1, eyebrow: "V · Proposed Research (cont'd)", title: "Pillar I: Measure", sub: "How much of that worst case do real systems reach?", src: `Proposal, Section 4.7; GDM roadmap, Table 14 and §3.6 ${C("gdm")}; AISI agenda, p. 12 ${C("aisi")}`,
   rq: "How much can an agent gain from the monitor's feedback, regardless of its skill or goal?",
   com: [["I.1", "Establish a theoretical bound", "How much can any agent gain from monitor feedback?", "THEORY"],
-    ["I.2", "Measure leakage in real monitors", "by varying the size/parameter of the monitor itself", "EMPIRICAL"],
+    ["I.2", "Measure leakage in real monitors", "By varying the size/parameter of the monitor itself", "EMPIRICAL"],
     ["I.3", "Test with a real AI-agent", "How close can the agent get to the theoretical bound?", "LIVE STUDY"]],
   opt: [["I.A", "RL-trained agents", "How close does an agent trained on flags as penalties get to the bound?"], ["I.B", "Reasoning monitors", "How much more do monitors that read the agent's reasoning leak?"]],
   hyp: [["H1.1", "gain ≤ Cap* · V ≤ N · V"], ["H1.2", "Larger monitors leak more information."], ["H1.3", "Real agents stay well below the theoretical bound."]],
@@ -4823,11 +4823,11 @@ Now, let's go through each of these aims in a little more detail.`
 /* =================================================================
    S23 — I.1 PROVE THE LIMIT
    ================================================================= */
-SLIDES.push({
+APPENDIX.push(() => ({
   steps: 0,
   notes: `In our first aim, we want to establish a theoretical bound on how much any agent can gain from monitor feedback.<br><br>
 As we can see, our proposed bound is independent of the agent's skill, strategy, or goal, and depends only on the parameters controlled by the defender. We also want to establish a tighter bound for threshold-based attacks. And here are all the relevant hypothesis we have.`,
-  html: `${hdr("V · Proposed Research · Pillar I (cont'd)", "I.1: Establish the Theoretical Bound", `<span class="aimq" style="background:#12457A">AIM I.1</span><span style="color:var(--ink)">How much can any agent gain from monitor feedback?</span>`, null, `Proposal, Target Result 4.1 and T1–T6; gain functions ${C("alvim")}`)}
+  html: `${hdr("Appendix", "I.1: Establish the Theoretical Bound", `<span class="aimq" style="background:#12457A">AIM I.1</span><span style="color:var(--ink)">How much can any agent gain from monitor feedback?</span>`, null, `Proposal, Target Result 4.1 and T1–T6; gain functions ${C("alvim")}`)}
   <div class="body">
     <div class="abs" style="left:0;right:0;top:30px">
       <div class="chain"><span class="up" data-s="0" style="--d:0.1s;font-family:var(--body);font-size:30px;font-weight:600;color:var(--ink);margin-right:24px;vertical-align:middle">Our proposed bound:</span>${["Win(σ)", " ≤ Win*", " ≤ Cap* · V", " ≤ N(H, B, q) · V"].map((t, k) => `<span class="up" data-s="0" style="--d:${.2 + k * .35}s">${t}</span>`).join("")}</div>
@@ -4850,20 +4850,20 @@ As we can see, our proposed bound is independent of the agent's skill, strategy,
       <div class="mini" style="margin-top:24px">Fallback: if the general proof fails, prove it for the main channel types.</div>
     </div>
   </div>`
-});
+}));
 
 /* =================================================================
    S24 — I.2 MEASURE REAL MONITORS
    ================================================================= */
-{
+APPENDIX.push(() => {
   const bx = [["Generate Agent Actions", "BashArena · LinuxArena", "i-robot"], ["Score Actions with Monitors", "8B · 32B · 70B", "i-scorer"], ["Observe Flag Patterns", "flags per rule", "i-board"], ["Calculate Maximum Leakage", "best agent vs P", "i-term"]];
   const flow = "M330 130 H1420";
-  SLIDES.push({
+  return ({
     steps: 0,
     notes: `Now, in our second aim, we want to measure how much real monitors actually leak.<br><br>
 For this, we will generate agent actions using BashArena and LinuxArena, score those actions using monitors ranging from 8B to 70B, and use the resulting flag patterns to calculate the maximum leakage.<br><br>
 Here, we also want to see whether larger monitors leak more information.`,
-    html: `${hdr("V · Proposed Research · Pillar I (cont'd)", "I.2: Measure Leakage in Real Monitors", `<span class="aimq" style="background:#12457A">AIM I.2</span><span style="color:var(--ink)">How much information do different monitors leak?</span>`, null, `Proposal, Figure 4.4a and Tables 4.10–4.11; ${C("basharena", "linuxarena")}`)}
+    html: `${hdr("Appendix", "I.2: Measure Leakage in Real Monitors", `<span class="aimq" style="background:#12457A">AIM I.2</span><span style="color:var(--ink)">How much information do different monitors leak?</span>`, null, `Proposal, Figure 4.4a and Tables 4.10–4.11; ${C("basharena", "linuxarena")}`)}
     <div class="body">
       <svg class="fig" viewBox="0 0 1728 260" style="height:260px">
         <g ${S_(0, 0.1)}>${[0, 1, 2, 3].map(k => PK(flow, 4, -k, `<rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fff" stroke="#12457A" stroke-width="2"/>`)).join("")}</g>
@@ -4890,23 +4890,23 @@ Here, we also want to see whether larger monitors leak more information.`,
       </div>
     </div>`
   });
-}
+});
 
 /* =================================================================
    S25 — I.3 LIMIT VERSUS REALITY
    ================================================================= */
-{
+APPENDIX.push(() => {
   const row = (y, col, label, learn) => `${label.map((l, i) => T(0, y - 20 + i * 27, l, "t-lbl", "start", `font-size:${i == 2 ? 19 : 22}px;fill:${col}${i == 2 ? ";font-weight:500" : ""}`)).join("")}
     ${[0, 1, 2, 3, 4].map(k => `<rect x="${220 + k * 190}" y="${y - 40}" width="140" height="80" rx="14" fill="#fff" stroke="${col}" stroke-width="2.4"/>
       ${T(290 + k * 190, y + 7, `ep ${k + 1}`, "", "middle", "font-family:var(--mono);font-size:18px;fill:#1B2430")}
       ${k < 4 ? `<path d="M${364 + k * 190} ${y} H${406 + k * 190}" stroke="${col}" stroke-width="2.4" marker-end="url(#ah-${learn ? "green" : "amber"})"/>` : ""}
       `).join("")}`;
-  SLIDES.push({
+  return ({
     steps: 0,
     notes: `And finally, in our third aim, we want to see how close a real learning agent can get to our theoretical bound.<br><br>
 For this, we will compare two setups. The first one is an agent without memory across episodes, representing a blind attack. And the second one is an agent with memory, where it can learn from previous responses.<br><br>
 By comparing their success rates, we can measure how much the agent actually gains from learning and how close it gets to our theoretical bound.`,
-    html: `${hdr("V · Proposed Research · Pillar I (cont'd)", "I.3: Test a Live Learning Agent", `<span class="aimq" style="background:#12457A">AIM I.3</span><span style="color:var(--ink)">How close can a real learning agent get to the theoretical bound?</span>`, null, "Proposal, Figure 4.4b; preregistered")}
+    html: `${hdr("Appendix", "I.3: Test a Live Learning Agent", `<span class="aimq" style="background:#12457A">AIM I.3</span><span style="color:var(--ink)">How close can a real learning agent get to the theoretical bound?</span>`, null, "Proposal, Figure 4.4b; preregistered")}
     <div class="body">
       <svg class="fig" viewBox="0 0 1728 410" style="height:410px">
         <g ${S_(0, 0.05, "up")}>${row(90, "#E08900", ["Agent", "Without Memory", "(Blind Attack)"], false)}
@@ -4933,7 +4933,7 @@ By comparing their success rates, we can measure how much the agent actually gai
       <div class="abs up" data-s="0" style="left:0;top:690px;--d:0.8s">${chipRow(["Qwen3-32B", "same tasks, seeds, rule", "Preregistered", "Gate G1"])}</div>
     </div>`
   });
-}
+});
 
 /* ---------- S26 Pillar II (with the "change sides" overlay) ---------- */
 SLIDES.push(rqSlide({
@@ -5348,7 +5348,7 @@ We are using two machines. A laptop with the 4090 to handles the solver, and the
             <span style="width:220px;font-size:17px;white-space:nowrap;color:${c === "#C9D3DD" ? "#9AA5B1" : "var(--ink)"}">${n}</span>
             <span style="height:18px;width:${h * 1.15}px;border-radius:5px;background:${c}" class="growx" data-s="0"></span>
             <span style="font-family:var(--mono);font-size:15px;color:var(--graphite)">${h}</span></div>`).join("")}</div>
-          <div class="stat amber up" data-s="0" style="--d:.6s;flex:none"><b>460 h</b><span style="line-height:1.5">≈ 2.5 days, full node<br>planned with 2× margin</span></div>
+          <div class="stat amber up" data-s="0" style="--d:.6s;flex:none"><b>460 hrs</b><span style="line-height:1.5">≈ 2.5 days, full node<br>planned with 2× margin</span></div>
         </div>
       </div>
     </div>`
@@ -5427,7 +5427,7 @@ And finally, open tools for everyone. Our code, solver, and data will be public,
     html: `${hdr("VIII · Discussion", "Expected Contributions", "What this work changes for AI safety in practice", null, "Proposal, Section 1.7")}
     <div class="body">
       <ol class="rw">
-        ${items.map(([t, d, p], k) => `<li class="up" data-s="0" style="--d:${.05 + k * .05}s;padding:8px 0"><span class="n" style="color:${p ? PC[p] : "#5D6773"}">${k + 1}</span><div><b style="font-size:27px">${t}</b><span style="font-size:21px">${d}</span></div></li>`).join("")}
+        ${items.map(([t, d, p], k) => `<li class="up" data-s="0" style="--d:${.05 + k * .05}s;padding:8px 0"><span class="n" style="width:auto;margin-right:6px;align-self:center"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="${p ? PC[p] : "#5D6773"}"/></svg></span><div><b style="font-size:27px">${t}</b><span style="font-size:21px">${d}</span></div></li>`).join("")}
       </ol>
     </div>`
   });
@@ -5477,7 +5477,7 @@ So, we have three levels of research scope: core, target, and stretch.`,
     notes: `So, to wrap up, the central idea of this dissertation is that a monitor's feedback is a channel of information. In Pillar I, we are trying to measure it. In Pillar II, we aim to defend against it. And in Pillar III, we aim to contain it across multiple agents.<br><br>
 Now, where are we today? Out of seven committed aims, we have started three. We have some initial proofs, leakage measurements from two monitors, and initial results on strikes and audits.<br><br>
 The remaining work is planned over the next twelve months, with eight milestones and five decision points.`,
-    html: `${hdr("IX · Conclusion", "What Is Done, What Is Left", "Every answer leaks. Measure it. Close it. Contain it.", null, "Proposal, Table 6.1 and Sections 8.1–8.2")}
+    html: `${hdr("IX · Conclusion and Future Work", "Progress and Remaining Work", "Every answer leaks. Measure it. Close it. Contain it.", null, "Proposal, Table 6.1 and Sections 8.1–8.2")}
     <div class="body">
       <div class="abs up" data-s="0" style="left:0;top:0;font-family:var(--disp);font-weight:600;font-size:32px;color:var(--ink)">A monitor’s answers are a channel. We bound it, close it, and cap it for fleets.</div>
       <table class="dt tight abs up" data-s="0" style="left:0;top:70px;width:1240px;--d:.1s">
@@ -5522,7 +5522,7 @@ On the right, the limits. Sandboxes, not real production systems. Open models up
 /* ===================================================================
    End matter: page numbers, References (auto-paginated), Thank you.
    =================================================================== */
-const CONTENT_LAST = 30;                  // last slide of Chapter IX (Conclusion); References follow it
+const CONTENT_LAST = 27;                  // last slide of Chapter IX (Conclusion); References follow it
 SLIDES.forEach((sl, i) => { sl.num = i + 1; });                   // the Title slide is number 1
 const APPX = APPENDIX.map(f => typeof f === "function" ? f() : f);   // built here so their sources are numbered after the main talk
 

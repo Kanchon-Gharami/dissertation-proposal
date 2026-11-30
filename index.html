@@ -3340,7 +3340,7 @@ const TOC = [
   ["VI", "Initial Results", "First proofs, first numbers", "22–24"],
   ["VII", "Implementation Plan", "Setup and systems", "25"],
   ["VIII", "Discussion", "Expected contributions", "26"],
-  ["IX", "Conclusion and Future Work", "Done, and what is left", "27"],
+  ["IX", "Conclusion and Future Work", "Progress and remaining work", "27"],
 ];
 SLIDES.push({
   title: "Table of Contents", steps: 0,
@@ -4385,8 +4385,7 @@ APPENDIX.push(() => {
           <div><b style="color:var(--green)">1</b><span>journal<br>Perspective</span></div>
           <div><b style="color:var(--amber)">10</b><span>reports and<br>preprints</span></div>
         </div>
-        <div class="up" data-s="2" style="margin-top:14px;font-family:var(--mono);font-size:14.5px;color:var(--graphite);letter-spacing:.03em">Intentionally selective, not exhaustive. Every work read in full.</div>
-        <div class="tiles" style="margin-top:20px">${tiles.map((t, k) => `<div class="tile up" data-s="3" style="--d:${k * .06}s"><b>${t[0]}</b><div>${t[1]}<small>${t[2]}</small></div></div>`).join("")}</div>
+        <div class="tiles" style="margin-top:20px">${tiles.map((t, k) => `<div class="tile up" data-s="3" style="--d:${k * .06}s"><b style="color:var(--ink)">${t[0]}</b><div>${t[1]}<small>${t[2]}</small></div></div>`).join("")}</div>
       </div>
 
       <div class="abs eyebrow up" data-s="5" style="left:880px;top:0;font-size:17px">Our backbone</div>
@@ -4434,7 +4433,7 @@ APPENDIX.push(() => {
 <br><br>The second group is classic security and statistics. They have strong math guarantees, but not for AI monitors, and not for groups of agents.
 <br><br>Count the dots on the right. The best anyone gets is four out of seven. Nobody has all seven. That empty spot is where my dissertation fits.
 <br><br>One note: for my row, these are plans, not results yet.`,
-    html: `${hdr("III · Related Work (cont'd)", "Closest Work, Read Against Seven Properties", "No existing line of work covers all seven, in our reading")}
+    html: `${hdr("III · Related Work (cont'd)", "Literature Review", "No existing line of research covers all seven, in our reading")}
     <div class="body">
       <table class="dt tight abs" style="left:0;top:0;width:1420px">
         <tr class="up" data-s="1"><th>Line of work</th>${props.map(p => `<th class="c" style="font-size:13.5px;letter-spacing:.04em">${p}</th>`).join("")}<th>Covered</th></tr>
@@ -4451,9 +4450,8 @@ APPENDIX.push(() => {
         <div><b style="color:var(--ink)">Defense</b> a defense is built and tested</div><div>${MK["✓"]} yes ${MK["∼"]} partly ${MK["✗"]} no</div>
       </div>
       <div class="abs up" data-s="5" style="left:1480px;top:60px;width:248px;display:flex;flex-direction:column;gap:46px">
-        <div class="stat amber"><b>≤ 4 / 7</b><span>best coverage by<br>any prior line</span></div>
+        <div class="stat amber"><b>≤ 4 / 7</b><span>best coverage by<br>any prior research</span></div>
         <div class="stat green"><b>7 / 7</b><span>planned by<br>this proposal</span></div>
-        <div class="cite">PLANNED AIMS, NOT RESULTS</div>
       </div>
     </div>`
   });
@@ -4536,11 +4534,11 @@ Now, the problem with this setup is that, even though the agent cannot see the a
 Now, when we move to a multi-agent system, this problem becomes even more serious. For example, suppose each agent has a strike budget of five, and we have a hundred agents in the system. If these agents can collaborate or talk with each other, they effectively have a combined budget of five hundred strikes. And you can imagine how much more precisely they might be able to learn the monitor's decision boundary with this combined knowledge. This is what we called leakage.<br><br>
 There is also a second problem in multi-agent systems. Sometimes, a harmful operation can be broken down into a number of smaller tasks, where each individual task does not appear to be harmful on its own. So, if different agents perform these smaller tasks separately, the monitor might allow all of them to pass because each action appears to be safe. However, when we combine these actions, the overall operation can actually be dangerous.<br><br>
 So, with all of these problems in mind, we arrive at the central research question of this dissertation: How much can an agent learn from these leakage, and how do we stop it?`,
-    html: `${hdr("IV · Problem Statement", "The Problem: Every Answer Leaks", "One agent learns the line. Many agents combine their pieces.", null, `probing and query-based evasion ${C("lowd", "nelson")}; attacks split across agents or time ${C("makins", "hills", "kitaoka")}`)}
+    html: `${hdr("IV · Problem Statement", "The Problem: Every Answer Leaks", "One agent learns the τ. Many agents combine their pieces.", null, `probing and query-based evasion ${C("lowd", "nelson")}; attacks split across agents or time ${C("makins", "hills", "kitaoka")}`)}
     <div class="body">
     <svg class="fig" viewBox="0 0 1728 780">
       <line x1="864" y1="10" x2="864" y2="650" stroke="#E2E7EC" stroke-width="2"/>
-      ${T(0, 24, "ONE AGENT LEARNS THE LINE", "t-cap", "start", "fill:#12457A;font-weight:600")}${T(888, 24, "MANY AGENTS COMBINE PIECES", "t-cap", "start", "fill:#12457A;font-weight:600")}
+      ${T(0, 24, "ONE AGENT LEARNS THE <tspan style=\"font-family:var(--body);text-transform:none;font-size:1.25em\">τ</tspan>", "t-cap", "start", "fill:#12457A;font-weight:600")}${T(888, 24, "MANY AGENTS COMBINE PIECES", "t-cap", "start", "fill:#12457A;font-weight:600")}
 
       <!-- ===== left: one agent learns the line ===== -->
       <defs>

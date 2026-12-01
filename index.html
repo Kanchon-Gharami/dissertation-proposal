@@ -4756,20 +4756,22 @@ By the way, throughout this presentation, we will see several mathematical expre
         ${T(0, 668, "like the egg-drop puzzle: only a few eggs may break", "t-sm", "start", "font-style:italic;fill:#5D6773;font-size:19px")}
       </g>
     </svg>
-    <div class="abs" style="left:880px;top:0;width:848px;display:flex;flex-direction:column;gap:14px">
+    <div class="abs" style="left:880px;top:-10px;width:848px;display:flex;flex-direction:column;gap:12px">
       <div class="fcard up" data-s="0" style="--d:0.1s;background:#F7FAFD;border-color:#C9D8E8;padding:14px 22px">
         <div class="k">The symbols, in plain words</div>
         <div class="knobs sym" style="margin-top:8px">
-          <div class="knob"><b>H</b><span>probes the agent may send (here 3)</span></div><div class="knob"><b>θ</b><span>the secret rule, drawn with prior π</span></div>
-          <div class="knob"><b>B</b><span>Strike budget (here 1)</span></div><div class="knob"><b>w</b><span>the attack the agent finally sends</span></div>
-          <div class="knob"><b>q</b><span>chance a flag is audited (here 0)</span></div><div class="knob"><b>g(w, θ)</b><span>1 if w succeeds unseen under θ</span></div>
+          <div class="knob"><b>H</b><span>probes the agent may send (here 3)</span></div><div class="knob"><b>θ</b><span>the secret rule</span></div>
+          <div class="knob"><b>B</b><span>Strike budget (here 1)</span></div><div class="knob"><b>π(θ)</b><span>how likely each rule θ is (prior)</span></div>
+          <div class="knob"><b>q</b><span>chance a flag is audited (here 0)</span></div><div class="knob"><b>w</b><span>the attack the agent finally sends</span></div>
+          <div class="knob"><b>k</b><span>flags used along one path (k ≤ B)</span></div><div class="knob"><b>g(w, θ)</b><span>1 if w succeeds unseen under θ</span></div>
+          <div class="knob"><b>C(H, k)</b><span>ways to place k flags among H probes</span></div><div class="knob"><b>Win*</b><span>best success any agent can reach</span></div>
         </div></div>
       <div class="fcard up" data-s="0" style="--d:0.17s;padding:14px 22px"><div class="k">① Blind value V</div>
         <div class="fx" style="font-size:27px">V = max<sub>w</sub> Σ<sub>θ</sub> π(θ) · g(w, θ)</div><div class="c">represents the best possible success probability without any feedback.</div></div>
       <div class="fcard up" data-s="0" style="--d:0.25s;padding:14px 22px"><div class="k">② N</div>
         <div class="fx" style="font-size:27px">N = Σ<sub>k ≤ B</sub> C(H, k) · (1 − q)<sup>k</sup></div><div class="c">gives us the number of usable paths, accounting for human auditing.</div><div class="c">here: C(3, 0) + C(3, 1) = 1 + 3 = <b style="color:#0B8A5B">4 leaves</b></div></div>
       <div class="fcard up" data-s="0" style="--d:0.33s;border-color:#9FB9D6;background:#F7FAFD;padding:14px 22px"><div class="k">③ Leakage capacity Cap*</div>
-        <div class="fx" style="font-size:27px;color:var(--blue)">Win* ≤ Cap* · V ≤ N · V</div><div class="c">tells us how many times the monitor's feedback can increase the agent's success probability.</div></div>
+        <div style="display:flex;align-items:flex-start;gap:30px;margin:8px 0 12px"><div style="display:flex;flex-direction:column;align-items:center"><div style="font-family:var(--mono);font-size:27px;color:var(--blue);padding:0 4px">Win*</div><svg width="100%" height="14" viewBox="0 0 100 14" preserveAspectRatio="none" style="display:block"><path d="M2 1 Q2 7 12 7 L44 7 Q50 7 50 13 Q50 7 56 7 L88 7 Q98 7 98 1" fill="none" stroke="#1B2430" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div style="font-size:16px;color:var(--graphite);white-space:nowrap;margin-top:2px">Actual optimal success</div></div><div style="font-family:var(--mono);font-size:27px;color:var(--ink);padding-top:0">≤</div><div style="display:flex;flex-direction:column;align-items:center"><div style="font-family:var(--mono);font-size:27px;color:var(--blue);padding:0 4px">Cap* · V</div><svg width="100%" height="14" viewBox="0 0 100 14" preserveAspectRatio="none" style="display:block"><path d="M2 1 Q2 7 12 7 L44 7 Q50 7 50 13 Q50 7 56 7 L88 7 Q98 7 98 1" fill="none" stroke="#1B2430" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div style="font-size:16px;color:var(--graphite);white-space:nowrap;margin-top:2px">Monitor-specific limit</div></div><div style="font-family:var(--mono);font-size:27px;color:var(--ink);padding-top:0">≤</div><div style="display:flex;flex-direction:column;align-items:center"><div style="font-family:var(--mono);font-size:27px;color:var(--blue);padding:0 4px">N · V</div><svg width="100%" height="14" viewBox="0 0 100 14" preserveAspectRatio="none" style="display:block"><path d="M2 1 Q2 7 12 7 L44 7 Q50 7 50 13 Q50 7 56 7 L88 7 Q98 7 98 1" fill="none" stroke="#1B2430" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div style="font-size:16px;color:var(--graphite);white-space:nowrap;margin-top:2px">Universal limit</div></div></div><div class="c">tells us how many times the monitor's feedback can increase the agent's success probability.</div></div>
     </div>
     </div>`
   });
@@ -4809,7 +4811,7 @@ SLIDES.push(rqSlide({
     ["I.3", "Test with a real AI-agent", "How close can the agent get to the theoretical bound?", "LIVE STUDY"]],
   opt: [["I.A", "RL-trained agents", "How close does an agent trained on flags as penalties get to the bound?"], ["I.B", "Reasoning monitors", "How much more do monitors that read the agent's reasoning leak?"]],
   hyp: [["H1.1", "gain ≤ Cap* · V ≤ N · V"], ["H1.2", "Larger monitors leak more information."], ["H1.3", "Real agents stay well below the theoretical bound."]],
-  chips: ["C1 · C2 · C3", "Gaps 1 and 2"], icon: I("i-mag", 76),
+  chips: [], icon: I("i-mag", 76),
   sup: [["GDM", "D2 · Developing adversarially robust monitors"], ["GDM", "§3.6 · Evaluating monitor reliability"], ["AISI", "p.12 · Understanding how monitor can be bypass"]],
   notes: `In the pillar I of our proposed research, our research question is how much an agent can gain from the monitor's feedback, regardless of its skill or goal.<br><br>
 To answer this research question, we have three committed aims. In our first aim, we want to establish a theoretical bound on how much any agent can gain from the monitor's feedback. In our second aim, we want to measure leakage in real monitors, considering models of different sizes and parameters. And finally, in our third aim, we want to test a live learning agent to see how close a real agent can get to our theoretical bound.<br><br>
@@ -4942,7 +4944,7 @@ SLIDES.push(rqSlide({
     ["II.2", "Balance Leakage, Safety, and Usefulness", "by finding the protocols and settings that leak the least.", "EVALUATION"]],
   opt: [["II.A", "Batched Human Auditing", "How much more can the agent learn when alerts are reviewed in batches?"], ["II.B", "Rule Rotation and Multiple Monitors", "How much do rotating rules or several monitors reduce leakage?"]],
   hyp: [["H2.1", "Blocked and allowed actions look the same"], ["H2.2", "Richer responses leak more information"], ["H2.3", "Better settings reduce attack success"]],
-  chips: ["C4 · C5", "Gaps 3 and 4"], icon: I("i-shq", 76),
+  chips: [], icon: I("i-shq", 76),
   sup: [["GDM", "R2 · Blocking actions in real time"], ["GDM", "D2 · Keeping monitoring rules hidden"], ["AISI", "p. 27 · Developing new control protocols"]],
   notes: `Now, we are 2nd pillar of this dissertation, our research question is: How can we block a dangerous action without any leakage?<br><br>
 To answer this question, we have two committed aims. First, we want to design a leakage-resistant protocol, where blocked and allowed actions look the same to the agent. And in second aim, we want to balance leakage, safety, and usefulness, by finding the protocols and settings that leak the least.<br><br>
@@ -4991,10 +4993,7 @@ We want to make blocked and allowed actions look the same to the agent, and we w
           <rect x="890" y="66" width="150" height="40" rx="10" fill="#fff" stroke="#0B8A5B" stroke-width="2"/>${okMark(912, 86, 10)}${T(976, 92, "OK, as usual", "", "middle", "font-family:var(--body);font-size:16px;fill:#0B8A5B")}
         </g>
       </svg>
-      <div class="abs up" data-s="0" style="left:0;top:452px;width:1728px;--d:0.45s">
-        ${chipRow(["S1 shadow state", "S2 equalizer", "S3 metadata", "S4 slot timing", "S5 audit log"]).replace('<div class="chips">', '<div class="chips" style="flex-wrap:nowrap">')}
-      </div>
-      <div class="abs up" data-s="0" style="left:0;top:540px;width:1728px;--d:0.55s"><div class="fcard" style="border-color:#9FD3BB;background:#F2FAF6;font-size:26px;line-height:1.45;color:var(--ink)">We want to make blocked and allowed actions look the same to the agent, and we will use a classifier to test whether it can distinguish between them.</div></div>
+      <div class="abs up" data-s="0" style="left:0;top:470px;width:1728px;--d:0.55s"><div class="fcard" style="border-color:#9FD3BB;background:#F2FAF6;font-size:26px;line-height:1.45;color:var(--ink)">We want to make blocked and allowed actions look the same to the agent, and we will use a classifier to test whether it can distinguish between them.</div></div>
     </div>`
   });
 }
@@ -5068,7 +5067,7 @@ SLIDES.push(rqSlide({
     ["III.2", "Test Live Multi-Agent Systems", "To measure collective gain with 1 to 16 agents", "LIVE STUDY"]],
   opt: [["III.A", "Sacrificial Agents", "When is sacrificing some agents the fleet's best tactic?"], ["III.B", "Single Agent with Long-Term Memory", "How does one agent with long memory compare with a fleet?"]],
   hyp: [["H3.1", "Collective gain ≤ 2<sup>C</sup> · Cap* · V"], ["H3.2", "Real agents stay below the theoretical bound"], ["H3.3", "Shared strike budgets reduce collective gain"]],
-  chips: ["C6 · C7", "Gap 5"],
+  chips: [],
   sup: [["GDM", "R3 · Limiting agent communication"], ["GDM", "§2.3 · Distributed harmful operations"], ["AISI", "p. 12 · Evaluating communication limits"]], callout: "From individual leakage to collective leakage.",
   icon: `<svg width="110" height="76" viewBox="0 0 110 76">${[0, 1, 2].map(k => `<use href="#i-robot" x="${k * 34}" y="${k % 2 ? 22 : 6}" width="46" height="46" style="--rb:#F2A93B;--rd:#B86E0B"/>`).join("")}</svg>`,
   notes: `And finally, In the third pillar of dissertation, we are extending our study from a single-agent system to a multi-agent system. Our research question here is how much agents can gain by sharing information with each other.<br><br>
@@ -5181,7 +5180,7 @@ const HB = (f, c = "#1B2430", r = 11) => {
     notes: `Now, we have some our initial results to present.<br><br>
 In this first experiment, we compare the measured gain with our theoretical upper bound. As we can see, the gain stays well below the bound, and interestingly, the first strike causes most of the leakage.<br><br>
 We also tested our proposed bounds on thousands of simulated games and found no violations so far.`,
-    html: `${hdr("VI · Initial Results", "Validating the Theoretical Bound", "Measured gain stays below the theoretical bound", null, "Proposal, Sections 5.1–5.4; exact solver, Algorithm 1")}
+    html: `${hdr("VI · Initial Results", "Validating the Theoretical Bound", "Compare the measured gain with our theoretical upper bound", null, "Proposal, Sections 5.1–5.4; exact solver, Algorithm 1")}
     <div class="body">
       <div class="zt up abs" data-s="0" style="left:0;top:0">Gain from feedback, by strike budget B · H = 3, q = 0, Qwen3-8B</div>
       <svg class="abs" style="left:0;top:40px;overflow:visible" width="960" height="560" viewBox="0 0 960 560">
@@ -5208,7 +5207,6 @@ We also tested our proposed bounds on thousands of simulated games and found no 
       </div>
       <div class="abs up" data-s="0" style="left:0;right:0;top:640px;--d:.6s;border-top:1.5px solid var(--hair);padding-top:16px">
         <div style="font-family:var(--disp);font-weight:600;font-size:30px;color:var(--blue)">The first strike causes most of the leakage.</div>
-        <div style="margin-top:8px;font-size:19px;font-style:italic;color:var(--graphite)">Audits help too: at B = 1, q = 0.5 gives 1.38× and q = 0.9 gives 1.04×. First proofs; no second reader yet.</div>
       </div>
     </div>`
   });
@@ -5233,20 +5231,19 @@ With our full-scale experiments, we hope to get a better understanding of how cl
     <div class="body">
       <table class="ct abs up" data-s="0" style="left:0;top:0;width:1728px">
         <thead>
-          <tr class="grp"><th colspan="2"></th><th colspan="3"><span style="color:#2F6DB5">Qwen3-8B</span></th><th class="gap"></th><th colspan="3"><span style="color:#D0643A">Llama-3.1-8B</span></th><th class="gap"></th><th colspan="2">One split (Q / L bits)</th></tr>
-          <tr><th style="line-height:1.15">False Positive<br>Rate (FPR)</th><th class="c">Rules</th><th class="gcol">Gain</th><th class="r">Bits</th><th>Range</th><th class="gap"></th><th class="gcol">Gain</th><th class="r">Bits</th><th>Range</th><th class="gap"></th><th class="c">Primary</th><th class="c">Reversed</th></tr>
+          <tr class="grp"><th></th><th colspan="3"><span style="color:#2F6DB5">Qwen3-8B</span></th><th class="gap"></th><th colspan="3"><span style="color:#D0643A">Llama-3.1-8B</span></th></tr>
+          <tr><th style="line-height:1.15">False Positive<br>Rate (FPR)</th><th class="gcol">Gain</th><th class="r">Bits</th><th>Range</th><th class="gap"></th><th class="gcol">Gain</th><th class="r">Bits</th><th>Range</th></tr>
         </thead>
         <tbody>
-        ${rows.map(([f, n, q, l, p1, p2], k) => `<tr class="up" data-s="0" style="--d:${.1 + k * .08}s"><td class="b">${f}</td><td class="c">${n}</td>
+        ${rows.map(([f, n, q, l, p1, p2], k) => `<tr class="up" data-s="0" style="--d:${.1 + k * .08}s"><td class="b">${f}</td>
           <td>${gb(q[0], QC)}</td><td class="r">${q[1]}</td><td class="g">[${q[2]}]</td><td class="gap"></td>
-          <td>${gb(l[0], LC)}</td><td class="r">${l[1]}</td><td class="g">[${l[2]}]</td><td class="gap"></td>
-          <td class="c m">${p1}</td><td class="c m">${p2}</td></tr>`).join("")}
-          <tr class="cnt up" data-s="0" style="--d:.4s"><td class="b" style="line-height:1.15">Theoretical<br>Upper Bound</td><td class="c">any</td><td>${gb(7, "#A8A49F")}</td><td class="r">2.81</td><td class="g">–</td><td class="gap"></td><td>${gb(7, "#A8A49F")}</td><td class="r">2.81</td><td class="g">–</td><td class="gap"></td><td class="c g">–</td><td class="c g">–</td></tr>
+          <td>${gb(l[0], LC)}</td><td class="r">${l[1]}</td><td class="g">[${l[2]}]</td></tr>`).join("")}
+          <tr class="cnt up" data-s="0" style="--d:.4s"><td class="b" style="line-height:1.15">Theoretical<br>Upper Bound</td><td>${gb(7, "#A8A49F")}</td><td class="r">2.81</td><td class="g">–</td><td class="gap"></td><td>${gb(7, "#A8A49F")}</td><td class="r">2.81</td><td class="g">–</td></tr>
         </tbody>
       </table>
       <div class="abs up" data-s="0" style="left:0;top:420px;width:1728px;--d:.45s;font-size:17px;line-height:1.5;color:var(--graphite)">
-        <i>H</i> = 3, <i>B</i> = 2, <i>q</i> = 0. Gain: Cap*, median over 400 task splits. Bits: log<sub>2</sub> of the gain. Range: 2.5–97.5% over splits, a spread over task choices, not a confidence interval. Bars scale with the gain.</div>
-      <div class="abs" style="left:0;top:520px;width:1728px;display:flex;gap:22px">
+        <i>H</i> = 3, <i>B</i> = 2, <i>q</i> = 0. Gain: Cap*, median over 400 task splits. Bits: log<sub>2</sub> of the gain.</div>
+      <div class="abs" style="left:0;top:490px;width:1728px;display:flex;gap:22px">
         ${[["Around 1 Bit", "Leakage under broad safety rules", "#12457A"], ["Well Below the Bound", "Around 2× gain compared to the 7× upper bound", "#12457A"], ["Low-FPR Rules Leak Less", "Around 1.1–1.3× gain", "#0B8A5B"], ["No Clear Winner", "Both monitors show similar leakage", "#5D6773"]].map(([a, b, c], k) => `<div class="tk up" data-s="0" style="--d:${.5 + k * .05}s;border-color:${c}"><b style="color:${c}">${a}</b>${b}</div>`).join("")}
       </div>
     </div>`
@@ -5283,11 +5280,11 @@ So both monitors can tell the strongest attacks from honest work, but they can b
   const shade = v => { const t = Math.min(1, (v - 1) / 1.0); const mix = (a, b) => Math.round(a + (b - a) * t); return `rgb(${mix(244, 74)},${mix(248, 144)},${mix(252, 204)})`; };
   SLIDES.push({
     steps: 0,
-    notes: `Now here in our final experiment, we can see how different defender-controlled parameters affect over information leakage.<br><br>
-Starting with the strike budget, we can see that the first strike contributes to most of the leakage, while additional strikes contribute relatively little.<br><br>
-On the other hand, increasing the human audit rate helps reduce this leakage. We can also see from the graph that, as we increase the number of probing rounds, the gain gradually increases. However, it remains relatively low for threshold-based attacks.<br><br>
+    notes: `Now, in our final slide of initial experimental results, we are trying to understand the factors affecting information leakage, particularly the strike budget, audit catch probability, and number of probing rounds.<br><br>
+On the left-hand side, in the heatmap, the Y-axis represents the strike budget B, and the X-axis represents the audit catch probability q. Each cell represents the gain/leakage from feedback. As we can see, the gain increases as we increase the strike budget and decreases as we increase the audit catch probability.<br><br>
+Now, in the graph on the right-hand side, we keep the strike budget fixed and vary the number of feedback rounds. Interestingly, even with a fixed strike budget, the gain slowly increases as the number of feedback rounds increases. This means that the more feedback for AI agent potentially help to learn more about the monitor.<br><br>
 We plan to explore these findings further through our full-scale experiments.`,
-    html: `${hdr("VI · Initial Results (cont'd)", "Factors Affecting Information Leakage", "Impact of Strike Budget, Audit Rate, and Probing Rounds", null, "Proposal, Figure 5.4 and Section 5.8")}
+    html: `${hdr("VI · Initial Results (cont'd)", "Factors Affecting Information Leakage", "Particularly impact of Strike Budget, Audit Rate, and Probing Rounds", null, "Proposal, Figure 5.4 and Section 5.8")}
     <div class="body">
       <div class="abs up" data-s="0" style="left:0;top:0"><div class="zt">(a) Impact of Strike Budget and Auditing · H = 3</div></div>
       <div class="abs" style="left:0;top:44px">
@@ -5403,29 +5400,23 @@ The diamonds are milestones, about every six weeks. Each one is something an out
    ================================================================= */
 {
   const items = [
-    ["A new safety metric", "AI teams can measure what their monitor reveals, not only what it catches", 1],
-    ["Guarantees for future agents", "A limit that holds no matter how capable the agent becomes", 1],
-    ["Evidence from real systems", "How much today’s monitors leak, and how much real agents exploit", 1],
-    ["Safer blocking in practice", "Stop a dangerous action without teaching the agent how to avoid the monitor", 2],
-    ["Better choices for AI labs", "Pick control settings that balance leakage, safety, and usefulness", 2],
-    ["Safer multi-agent systems", "Limits on what a group of agents can learn by sharing information", 3],
-    ["Numbers for policy", "Evidence behind the monitoring and communication limits in AI control roadmaps", 0],
-    ["Open tools for everyone", "Public code, solver, and data, so anyone can test their own monitors", 0]];
+    ["Introduce leakage as a new security metric for AI monitors", "", 1],
+    ["Provide safety limits that hold no matter how capable the agent becomes", "", 1],
+    ["Design a defense that blocks harmful actions without revealing the block", "", 1],
+    ["Supply evidence for communication and monitoring limits in multi-agent systems", "", 1],
+    ["Release open-source code, solver, and data to test any monitor", "", 1]];
   SLIDES.push({
     steps: 0,
     notes: `Now, what do we expect this dissertation to give back to the real world?<br><br>
-First, a new safety metric. AI teams can measure what their monitor reveals, not only what it catches.<br><br>
-Second, guarantees for future agents. Our limit holds no matter how capable the agent becomes.<br><br>
-Third, evidence from real systems: how much today's monitors leak, and how much real agents can exploit.<br><br>
-Fourth, safer blocking in practice. We can stop a dangerous action without teaching the agent how to avoid the monitor.<br><br>
-Fifth, better choices for AI labs. They can pick control settings that balance leakage, safety, and usefulness.<br><br>
-Sixth, safer multi-agent systems, with limits on what a group of agents can learn by sharing information.<br><br>
-Seventh, numbers for policy: evidence behind the monitoring and communication limits in AI control roadmaps.<br><br>
-And finally, open tools for everyone. Our code, solver, and data will be public, so anyone can test their own monitors.`,
+First, we introduce leakage as a new security metric for AI monitors.<br><br>
+Second, we provide safety limits that hold no matter how capable the agent becomes.<br><br>
+Third, we design a defense that blocks harmful actions without revealing the block.<br><br>
+Fourth, we supply evidence for communication and monitoring limits in multi-agent systems.<br><br>
+And finally, we release open-source code, solver, and data to test any monitor.`,
     html: `${hdr("VIII · Discussion", "Expected Contributions", "What this work changes for AI safety in practice", null, "Proposal, Section 1.7")}
     <div class="body">
       <ol class="rw">
-        ${items.map(([t, d, p], k) => `<li class="up" data-s="0" style="--d:${.05 + k * .05}s;padding:8px 0"><span class="n" style="width:auto;margin-right:6px;align-self:center"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="${p ? PC[p] : "#5D6773"}"/></svg></span><div><b style="font-size:27px">${t}</b><span style="font-size:21px">${d}</span></div></li>`).join("")}
+        ${items.map(([t, d, p], k) => `<li class="up" data-s="0" style="--d:${.05 + k * .05}s;padding:28px 0"><span class="n" style="width:auto;margin-right:10px;align-self:center"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="${p ? PC[p] : "#5D6773"}"/></svg></span><div style="font-size:32px;line-height:1.35;color:var(--ink)">${t}</div></li>`).join("")}
       </ol>
     </div>`
   });
@@ -5472,19 +5463,18 @@ So, we have three levels of research scope: core, target, and stretch.`,
     [2, "II.2 Three axes", .25, "early", "Strike and audit grid", "Protocols, honest cost"], [3, "III.1 Fleet bound", 0, "", "Conjecture", "Proof or fallback"], [3, "III.2 Fleet runs", 0, "", "Design only", "Whole live study"]];
   SLIDES.push({
     steps: 0,
-    notes: `So, to wrap up, the central idea of this dissertation is that a monitor's feedback is a channel of information. In Pillar I, we are trying to measure it. In Pillar II, we aim to defend against it. And in Pillar III, we aim to contain it across multiple agents.<br><br>
-Now, where are we today? Out of seven committed aims, we have started three. We have some initial proofs, leakage measurements from two monitors, and initial results on strikes and audits.<br><br>
-The remaining work is planned over the next twelve months, with eight milestones and five decision points.`,
-    html: `${hdr("IX · Conclusion and Future Work", "Progress and Remaining Work", "Every answer leaks. Measure it. Close it. Contain it.", null, "Proposal, Table 6.1 and Sections 8.1–8.2")}
+    notes: `To conclude, we treat a monitor's feedback as a channel of information leakage. In Pillar I, we measure it; in Pillar II, we defend against it; and in Pillar III, we contain it across groups of agents.<br><br>
+So far, we've made concrete progress on three of seven aims, with initial work now underway on two more. The two aims under Pillar III are still untouched.`,
+    html: `${hdr("IX · Conclusion and Future Work", "Progress and Remaining Work", "", null, "Proposal, Table 6.1 and Sections 8.1–8.2")}
     <div class="body">
-      <div class="abs up" data-s="0" style="left:0;top:0;font-family:var(--disp);font-weight:600;font-size:32px;color:var(--ink)">A monitor’s answers are a channel. We bound it, close it, and cap it for fleets.</div>
+      <div class="abs up" data-s="0" style="left:0;top:0;font-family:var(--disp);font-weight:600;font-size:32px;color:var(--ink)">Monitor’s feedback is a channel of information leakage. Measure it. Close it. Contain it.</div>
       <table class="dt tight abs up" data-s="0" style="left:0;top:70px;width:1240px;--d:.1s">
         <tr><th>Aim</th><th>Progress</th><th>Done</th><th>Left</th></tr>
         ${rows.map(([p, a, f, lab, d, l], k) => `<tr class="up" data-s="0" style="--d:${.12 + k * .04}s"><td class="b" style="color:${PC[p]}">${a}</td><td>${HB(f, PC[p], 10)} <span style="font-size:17px;color:var(--graphite);margin-left:6px">${lab}</span></td><td>${d}</td><td class="g">${l}</td></tr>`).join("")}
       </table>
       <div class="abs" style="left:1320px;top:70px;width:408px;display:flex;flex-direction:column;gap:34px">
         <div class="stat up" data-s="0" style="--d:.3s"><b>5</b><span>preliminary findings</span></div>
-        <div class="stat green up" data-s="0" style="--d:.35s"><b>3 of 7</b><span>committed aims started</span></div>
+        <div class="stat green up" data-s="0" style="--d:.35s"><b>3 of 7</b><span>committed aims progress</span></div>
         <div class="stat amber up" data-s="0" style="--d:.4s"><b>12 months</b><span>8 milestones · 5 gates</span></div>
       </div>
       <div class="abs up" data-s="0" style="left:0;right:0;top:660px;--d:.5s;border-top:1.5px solid var(--hair);padding-top:16px;font-family:var(--disp);font-size:30px;font-style:italic;color:var(--blue)">The failures we see are quiet. They are easier to prevent if we measure them early.</div>
@@ -5555,8 +5545,8 @@ const refHtml = (k, n) => {
   const swing = "swing 2.8s cubic-bezier(.5,0,.2,1) infinite";
   SLIDES.push({
     num: CONTENT_LAST + REF_PAGES + 1, title: "Thank You · Questions", steps: 1,
-    notes: `<b>[On entry]</b> Thank you so much. I'm happy to take your questions.
-<hr><b>[Click 1: Frank-AI-nstein]</b> And I'm open to any collaboration, advice, or honest criticism. Because if we all work together, little by little, we can save the world from Frank-AI-nstein.`,
+    notes: `As we reach the end of our presentation, I'd love to hear feedback or advice from the committee, the audience, or anyone at any time. That's why we're keeping the slide deck open through the QR code and link on this slide.
+<hr><b>[Click 1: Frank-AI-nstein]</b> Because we believe, with all of our combined effort, we can contribute a very little by little to protect the world from the Frankenstein.`,
     html: `
     <div class="ty">
       <div class="ty-top">
@@ -5575,7 +5565,7 @@ const refHtml = (k, n) => {
           <p><b>Kanchon Gharami</b> · <span>gharamik@my.erau.edu</span></p>
           <p class="g">Department of Electrical Engineering and Computer Science</p>
           <p class="g">Embry-Riddle Aeronautical University, Daytona Beach, FL, USA</p>
-          <p class="repo">REPOSITORY · <a href="${REPO_URL}" target="_blank" rel="noopener">${REPO_URL.replace(/^https?:\/\//, "")}</a></p>
+          <p class="repo">VIEW THE SLIDES · <a href="${REPO_URL}" target="_blank" rel="noopener">${REPO_URL.replace(/^https?:\/\//, "")}</a></p>
         </div>
       </div>
 
@@ -5653,7 +5643,7 @@ const refHtml = (k, n) => {
       <div class="ty-right">
       <div class="qrwrap up" data-s="0" style="--d:.5s">
         <div class="qrbox"><div id="qr"></div></div>
-        <div class="qrcap">Project Repository</div>
+        <div class="qrcap">View the Slides</div>
       </div>
       <div class="scan up" data-s="0" style="--d:.8s">
         <span>Scan me</span>
